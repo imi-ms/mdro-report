@@ -1,7 +1,6 @@
-rootProject.name = "mdro-report"
+rootProject.name = "oegd-report"
 include(
     "webapp",
     "baseX",
-    "application",
-    "testdataGenerator",
+    "application"
 )

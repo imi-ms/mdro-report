@@ -1,10 +1,12 @@
 plugins {
     kotlin("jvm")
-    kotlin("plugin.serialization")
-    id("com.gradleup.shadow")
-    war
+    id("com.github.johnrengelman.shadow")
+    id("war")
 }
 
+war {
+    webAppDirName = "webapp"
+}
 
 kotlin {
     group = "de.uni_muenster.imi.oegd.webapp"
@@ -12,33 +14,34 @@ kotlin {
 
 repositories {
     mavenCentral()
+    maven("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven")
 }
 
 
-val ktor_version = project.findProperty("ktor_version") as String
-
+val ktor_version = "1.6.3"
+val kotlinx_html_version = "0.7.2"
 dependencies {
-    implementation(kotlin("stdlib"))
-    implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:0.12.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
-    implementation("net.harawata:appdirs:1.3.0")
-
-    implementation("io.ktor:ktor-server-netty-jvm:$ktor_version")
-    implementation("io.ktor:ktor-server-html-builder-jvm:$ktor_version")
-    implementation("io.ktor:ktor-server-core-jvm:$ktor_version")
-    implementation("io.ktor:ktor-server-servlet-jvm:$ktor_version")
-    implementation("io.ktor:ktor-server-status-pages:$ktor_version")
-    implementation("io.ktor:ktor-client-cio-jvm:$ktor_version")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib")
+    implementation("io.ktor:ktor-server-netty:1.6.3")
+    implementation("io.ktor:ktor-html-builder:1.6.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:$kotlinx_html_version")
+    implementation("ch.qos.logback:logback-classic:1.2.3")
+    implementation("io.ktor:ktor-client-cio:$ktor_version")
     implementation("io.ktor:ktor-client-auth-jvm:$ktor_version")
-    implementation("io.ktor:ktor-server-call-logging-jvm:$ktor_version")
-
-    implementation("javax.xml.parsers:jaxp-api:1.4.5") //StAX XML API
+    implementation("io.ktor:ktor-webjars:$ktor_version")
+    implementation("io.ktor:ktor-server-servlet:$ktor_version")
+    //implementation("io.ktor:ktor-statuspages:$ktor_version")
+    //webjars
+    implementation("org.webjars.npm:jquery:3.3.1")
+    implementation("org.webjars.npm:bootstrap:4.3.1")
+    implementation(project(":baseX"))
 }
 
-tasks.shadowJar {
-    manifest {
-        attributes("Main-Class" to "de.uni_muenster.imi.oegd.webapp.EntrypointsKt")
+tasks {
+    shadowJar {
+        manifest {
+            attributes(Pair("Main-Class","de.uni_muenster.imi.oegd.webapp.Server"))
+        }
+        archiveFileName.set("ÖGD-Webapp.jar")
     }
-
-    archiveFileName.set("MDROReport-Light.jar")
 }
