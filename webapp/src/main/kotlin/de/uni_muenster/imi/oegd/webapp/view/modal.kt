@@ -2,6 +2,7 @@ package de.uni_muenster.imi.oegd.webapp.view
 
 import de.uni_muenster.imi.oegd.webapp.get
 import de.uni_muenster.imi.oegd.webapp.i18n
+import de.uni_muenster.imi.oegd.webapp.model.BaseXQueries
 import de.uni_muenster.imi.oegd.webapp.model.CaseType
 import de.uni_muenster.imi.oegd.webapp.model.OverviewEntry
 import de.uni_muenster.imi.oegd.webapp.model.Params
@@ -39,7 +40,14 @@ fun FlowContent.drawInfoModal(index: Int, entry: OverviewEntry) {
                     }
                 }
                 div(classes = "modal-body modal-query") {
-                    pre { +(entry.query + "\n\n") }
+                    a(classes = "link-dark",
+                        href = "javascript:$('#lib').toggle()") { +i18n["infopanel.showhidelib"] }
+                    div {
+                        id = "lib"
+                        style = "display: none"
+                        pre { +(BaseXQueries.lib) }
+                    }
+                    pre { +(entry.query.removePrefix(BaseXQueries.lib) + "\n\n") }
                 }
             }
         }
@@ -122,7 +130,7 @@ fun FlowContent.drawSettingsModal(q: String?) {
                                 id = "inputYear"
                                 min = "2000"
                                 max = LocalDate.now().year.toString()
-                                value = q_?.xquery?.year?.toString() ?: ""
+                                value = if(q_ != null) q_.xquery.year?.toString()  ?: "" else LocalDate.now().year.toString()
                             }
                         }
                         div(classes = "form-group mb-3") {
@@ -131,7 +139,7 @@ fun FlowContent.drawSettingsModal(q: String?) {
                                     checkBoxInput(classes = "form-check-input", name = "caseTypes") {
                                         id = "chk$caseType"
                                         value = "$caseType"
-                                        checked = caseType in q_?.filter?.caseTypes.orEmpty()
+                                        checked = caseType in (q_?.filter?.caseTypes ?: listOf(CaseType.STATIONAER))
                                     }
                                     label(classes = "form-check-label") {
                                         htmlFor = "chk$caseType"
