@@ -16,7 +16,7 @@ plugins {
 
 kotlin {
     group = "de.uni_muenster.imi.oegd"
-    version = "1.6.9"
+    version = "2.0.0"
     jvmToolchain(21)
 }
 
