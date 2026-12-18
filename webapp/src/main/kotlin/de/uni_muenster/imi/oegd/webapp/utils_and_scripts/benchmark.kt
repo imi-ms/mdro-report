@@ -11,7 +11,10 @@ import kotlin.system.measureTimeMillis
  * Utility to compare two different BaseX-Queries for performance
  */
 suspend fun main() {
-    val restclient = RestClient("https://basex.ukmuenster.de/rest", "2024", "toennies", "BWqNlieaPMKMuTtyjIla")
+    val user = System.getenv("USER") ?: error("Missing required environment variable 'USER'!")
+    val password = System.getenv("PASSWORD") ?: error("Missing required environment variable 'PASSWORD'!")
+    val restclient = RestClient("https://basex.ukmuenster.de/rest", "2024", user, password)
+
 
     val folder = File("webapp/src/main/resources/queries_generic")
     val folder2 = File("webapp/src/main/resources/queries")
